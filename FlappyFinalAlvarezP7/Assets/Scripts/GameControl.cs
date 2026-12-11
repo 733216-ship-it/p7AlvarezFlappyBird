@@ -2,6 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
 public class GameControl : MonoBehaviour
 {
     //ccreating the variable i need for this script
@@ -10,6 +12,8 @@ public class GameControl : MonoBehaviour
 
     public static GameControl instance;
     public float scrollSpeed = -1.5f;
+    private float score = 0;
+    public Text scoreText;
 
     //Awake is called before the start function
     void Awake()
@@ -39,6 +43,15 @@ public class GameControl : MonoBehaviour
             //Reload the current scene
             SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
         }
+    }
+
+    public void BirdScored()
+    {
+        if (gameOver)
+            return;
+        score++;
+        scoreText.text = " score: " + score.ToString();
+
     }
 
     public void BirdDied()
