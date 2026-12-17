@@ -14,6 +14,9 @@ public class GameControl : MonoBehaviour
     public float scrollSpeed = -1.5f;
     private float score = 0;
     public Text scoreText;
+    //create the variables for the audio clips when scoring
+    public AudioClip scoreSound;
+    AudioSource audioSource;
 
     //Awake is called before the start function
     void Awake()
@@ -31,7 +34,7 @@ public class GameControl : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -51,7 +54,8 @@ public class GameControl : MonoBehaviour
             return;
         score++;
         scoreText.text = " score: " + score.ToString();
-
+        //play the score sound
+        audioSource.PlayOneShot(scoreSound);
     }
 
     public void BirdDied()
